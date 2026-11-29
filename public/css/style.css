@@ -919,7 +919,7 @@ button.submit-capsule-btn:disabled,
 
 .status-desc {
   font-size: 14px;
-  color: var(--text-sub);
+  color: #ffffff;
   line-height: 1.5;
   max-width: 420px;
 }
