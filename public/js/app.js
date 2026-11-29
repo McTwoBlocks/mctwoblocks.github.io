@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
         statusContainer.className = 'status-box pending';
         statusIcon.innerHTML = '⏳';
         statusHeading.textContent = 'Вы уже подали заявку, ожидайте админа';
-        statusDesc.textContent = 'Ваша анкета находится на рассмотрении администрации проекта «Два Блока». Мы проверяем заявки регулярно.';
+        statusDesc.textContent = 'Ваша анкета находится на рассмотрении администрации. Пожалуйста, не задавайте вопросы о сроках рассмотрения и не просите принять быстрее. У администраторов много других задач.';
       }
     }
 
