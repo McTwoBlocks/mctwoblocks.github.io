@@ -1239,3 +1239,33 @@ button.submit-capsule-btn:disabled,
   background: linear-gradient(135deg, #16a34a, #22c55e) !important;
   color: #fff !important;
 }
+
+@media (max-width: 640px) {
+  .twoblocks-main-layout {
+    padding: 20px 14px !important;
+    gap: 16px !important;
+  }
+  .brand-logo-card {
+    padding: 14px 18px;
+  }
+  .social-circles-row {
+    gap: 14px;
+    justify-content: center;
+  }
+  .social-circle-btn {
+    width: 54px;
+    height: 54px;
+  }
+  .twitch-player-container iframe {
+    height: 200px;
+  }
+  .bottom-actions-row {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .copy-ip-pill-btn {
+    flex: 1;
+    justify-content: center;
+    font-size: 14px;
+  }
+}
