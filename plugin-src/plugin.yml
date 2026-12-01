@@ -1,4 +1,4 @@
-name: TwoBlocksChat
+name: TwoBlocksNPL
 version: 1.0.8
 main: ru.twoblocks.chat.TwoBlocksChat
 api-version: '1.13'
@@ -20,3 +20,7 @@ commands:
   antixray:
     description: Anti-Xray heuristics and monitoring
     aliases: [ax, xray]
+  tbmat:
+    description: Chat and TTS ban-word filter
+  scale:
+    description: Change player scale (test)

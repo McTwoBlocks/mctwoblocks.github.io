@@ -307,6 +307,7 @@ public class TwoBlocksChat extends JavaPlugin implements Listener, CommandExecut
             loadSettings();
             loadNplData();
             loadTtsData();
+            loadTbmatData();
 
             getServer().getPluginManager().registerEvents(this, this);
             try {
@@ -1792,6 +1793,91 @@ public class TwoBlocksChat extends JavaPlugin implements Listener, CommandExecut
 
             yaml.save(file);
         } catch (Exception ignored) {}
+    }
+
+    private volatile boolean tbmatEnabled = true;
+    private final Set<String> tbmatWords = ConcurrentHashMap.newKeySet();
+
+    public boolean containsBannedWord(String text) {
+        if (!tbmatEnabled || text == null || text.isEmpty() || tbmatWords.isEmpty()) return false;
+        String lower = text.toLowerCase(Locale.ROOT);
+        for (String w : tbmatWords) {
+            if (!w.isEmpty() && lower.contains(w)) return true;
+        }
+        return false;
+    }
+
+    public String censorBannedWords(String text, String replacement) {
+        if (!tbmatEnabled || text == null || text.isEmpty() || tbmatWords.isEmpty()) return text;
+        String res = text;
+        for (String w : tbmatWords) {
+            if (w.isEmpty()) continue;
+            res = res.replaceAll("(?iu)" + java.util.regex.Pattern.quote(w), replacement);
+        }
+        return res;
+    }
+
+    private void handleTbmatCommand(CommandSender sender, String[] args) {
+        if (args.length == 0) {
+            sender.sendMessage(ChatColor.GOLD + "Фильтр /tbmat: " + (tbmatEnabled ? ChatColor.GREEN + "ВКЛ" : ChatColor.RED + "ВЫКЛ") + ChatColor.GRAY + " (" + tbmatWords.size() + " слов)");
+            sender.sendMessage(ChatColor.YELLOW + "/tbmat <on|off|add|remove|list>");
+            return;
+        }
+        String sub = args[0].toLowerCase(Locale.ROOT);
+        if (sub.equals("on")) {
+            tbmatEnabled = true;
+            saveTbmatData();
+            sender.sendMessage(ChatColor.GREEN + "[tbmat] Фильтр чата и TTS включён.");
+        } else if (sub.equals("off")) {
+            tbmatEnabled = false;
+            saveTbmatData();
+            sender.sendMessage(ChatColor.YELLOW + "[tbmat] Фильтр чата и TTS выключен.");
+        } else if (sub.equals("add") && args.length >= 2) {
+            String w = args[1].toLowerCase(Locale.ROOT).trim();
+            if (!w.isEmpty()) {
+                tbmatWords.add(w);
+                saveTbmatData();
+                sender.sendMessage(ChatColor.GREEN + "[tbmat] Добавлено слово: " + w);
+            }
+        } else if ((sub.equals("remove") || sub.equals("del")) && args.length >= 2) {
+            String w = args[1].toLowerCase(Locale.ROOT).trim();
+            if (tbmatWords.remove(w)) {
+                saveTbmatData();
+                sender.sendMessage(ChatColor.YELLOW + "[tbmat] Удалено слово: " + w);
+            } else {
+                sender.sendMessage(ChatColor.RED + "[tbmat] Слово не найдено: " + w);
+            }
+        } else if (sub.equals("list")) {
+            sender.sendMessage(ChatColor.GOLD + "[tbmat] Слова (" + tbmatWords.size() + "): " + ChatColor.WHITE + String.join(", ", tbmatWords));
+        } else {
+            sender.sendMessage(ChatColor.RED + "Использование: /tbmat <on|off|add|remove|list>");
+        }
+    }
+
+    private void loadTbmatData() {
+        File file = new File(getDataFolder(), "tbmat.yml");
+        if (!file.exists()) {
+            tbmatWords.addAll(Arrays.asList("пидор", "пидорас", "негр", "ниггер", "гомик", "даун", "конча", "симп", "аутист", "хач", "чурка", "шлюха", "куколд"));
+            saveTbmatData();
+            return;
+        }
+        YamlConfiguration cfg = YamlConfiguration.loadConfiguration(file);
+        tbmatEnabled = cfg.getBoolean("enabled", true);
+        tbmatWords.clear();
+        for (String s : cfg.getStringList("words")) {
+            if (s != null && !s.trim().isEmpty()) tbmatWords.add(s.trim().toLowerCase(Locale.ROOT));
+        }
+    }
+
+    private void saveTbmatData() {
+        try {
+            if (!getDataFolder().exists()) getDataFolder().mkdirs();
+            File file = new File(getDataFolder(), "tbmat.yml");
+            YamlConfiguration cfg = new YamlConfiguration();
+            cfg.set("enabled", tbmatEnabled);
+            cfg.set("words", new ArrayList<>(tbmatWords));
+            cfg.save(file);
+        } catch (Throwable ignored) {}
     }
 
     private void loadTtsData() {
@@ -3532,7 +3618,8 @@ public class TwoBlocksChat extends JavaPlugin implements Listener, CommandExecut
                     }
                 }
                 if (type == Material.FIRE) {
-                    if (isNplRuleForbidden(player, "ignite")) {
+                    boolean onObsidian = b.getRelative(BlockFace.DOWN).getType() == Material.OBSIDIAN || event.getBlockAgainst().getType() == Material.OBSIDIAN;
+                    if (!onObsidian && isNplRuleForbidden(player, "ignite")) {
                         event.setCancelled(true);
                         sendNplWarning(player);
                         return;
@@ -3589,7 +3676,9 @@ public class TwoBlocksChat extends JavaPlugin implements Listener, CommandExecut
                     }
                 }
                 if (mat == Material.FLINT_AND_STEEL || mat == Material.FIRE_CHARGE) {
-                    if (isNplRuleForbidden(player, "ignite")) {
+                    Block cb = event.getClickedBlock();
+                    boolean isPortalIgnite = (cb != null && cb.getType() == Material.OBSIDIAN);
+                    if (!isPortalIgnite && isNplRuleForbidden(player, "ignite")) {
                         event.setCancelled(true);
                         sendNplWarning(player);
                         return;
@@ -3629,7 +3718,7 @@ public class TwoBlocksChat extends JavaPlugin implements Listener, CommandExecut
 
                 if (mat == Material.CHEST || mat == Material.TRAPPED_CHEST || mat == Material.BARREL) {
                     if (isDungeonOrWorldChest(block)) {
-                        if (isNplRuleForbidden(player, "dungeon_chests")) {
+                        if (false && isNplRuleForbidden(player, "dungeon_chests")) {
                             event.setCancelled(true);
                             sendNplWarning(player);
                             return;
@@ -3679,7 +3768,8 @@ public class TwoBlocksChat extends JavaPlugin implements Listener, CommandExecut
                 }
 
                 if (mat.name().endsWith("_DOOR") || mat.name().endsWith("_TRAPDOOR") || mat.name().endsWith("_FENCE_GATE")) {
-                    if (isNplRuleForbidden(player, "doors_gates")) {
+                    UUID doorOwner = blockOwners.get(locKey(event.getClickedBlock().getLocation()));
+                    if (doorOwner != null && !doorOwner.equals(player.getUniqueId()) && isNplRuleForbidden(player, "doors_gates")) {
                         event.setCancelled(true);
                         sendNplWarning(player);
                         return;
@@ -4120,7 +4210,7 @@ public class TwoBlocksChat extends JavaPlugin implements Listener, CommandExecut
                 player.playSound(player.getLocation(), Sound.BLOCK_WOOL_STEP, 1.0f, 1.0f);
                 player.getWorld().spawnParticle(Particle.HEART, clicked.getLocation().add(0.5, 0.8, 0.5), 4, 0.3, 0.3, 0.3, 0.1);
 
-                AttributeInstance maxHealthAttr = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+                AttributeInstance maxHealthAttr = player.getAttribute(Attribute.MAX_HEALTH);
                 double maxHealth = maxHealthAttr != null ? maxHealthAttr.getValue() : 20.0;
                 player.setHealth(maxHealth);
                 player.setFoodLevel(20);
@@ -4604,6 +4694,7 @@ public class TwoBlocksChat extends JavaPlugin implements Listener, CommandExecut
     }
 
     private void handleLegacyChat(AsyncPlayerChatEvent event, boolean isLowest) {
+        try { if (containsBannedWord(event.getMessage())) { event.setMessage(censorBannedWords(event.getMessage(), "***")); } } catch (Throwable ignored) {}
         try {
             Player player = event.getPlayer();
             if (player == null) return;
@@ -4704,6 +4795,44 @@ public class TwoBlocksChat extends JavaPlugin implements Listener, CommandExecut
                 return true;
             }
 
+            if (label.equalsIgnoreCase("scale")) {
+                if (!sender.getName().equalsIgnoreCase("Genius_Ponos")) {
+                    sender.sendMessage(ChatColor.RED + "Команда доступна только для Genius_Ponos.");
+                    return true;
+                }
+                if (!(sender instanceof Player)) {
+                    sender.sendMessage(ChatColor.RED + "Только для игрока.");
+                    return true;
+                }
+                Player p = (Player) sender;
+                if (args.length == 0) {
+                    sender.sendMessage(ChatColor.YELLOW + "Использование: /scale <0.2..3.0 | reset>");
+                    return true;
+                }
+                double val = 1.0;
+                if (!args[0].equalsIgnoreCase("reset")) {
+                    try {
+                        val = Math.max(0.2, Math.min(3.0, Double.parseDouble(args[0])));
+                    } catch (NumberFormatException e) {
+                        sender.sendMessage(ChatColor.RED + "Укажи число от 0.2 до 3.0 или reset");
+                        return true;
+                    }
+                }
+                AttributeInstance attr = p.getAttribute(Attribute.SCALE);
+                if (attr != null) attr.setBaseValue(val);
+                p.sendMessage(ChatColor.GREEN + "Твой размер установлен на " + val);
+                return true;
+            }
+
+            if (label.equalsIgnoreCase("tbmat")) {
+                if (!sender.isOp() && !sender.getName().equalsIgnoreCase("Genius_Ponos")) {
+                    sender.sendMessage(ChatColor.RED + "Нет прав.");
+                    return true;
+                }
+                handleTbmatCommand(sender, args);
+                return true;
+            }
+
             if (label.equalsIgnoreCase("tts") || label.equalsIgnoreCase("ттс")) {
                 if (sender instanceof Player) {
                     Player p = (Player) sender;
@@ -4738,6 +4867,7 @@ public class TwoBlocksChat extends JavaPlugin implements Listener, CommandExecut
                 loadSettings();
                 loadNplData();
                 loadTtsData();
+            loadTbmatData();
                 startPollingTask();
                 sender.sendMessage(ChatColor.GREEN + "[TwoBlocksChat] TwoBlocksChat v1.0.0 reloaded.");
                 return true;

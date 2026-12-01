@@ -37,6 +37,11 @@ public class PaperChatListener implements Listener {
                 try {
                     event.message(Component.empty());
                 } catch (Throwable ignored) {}
+                return;
+            }
+            String plain = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(event.message());
+            if (plugin.containsBannedWord(plain)) {
+                event.message(Component.text(plugin.censorBannedWords(plain, "***")));
             }
         } catch (Throwable ignored) {}
     }
