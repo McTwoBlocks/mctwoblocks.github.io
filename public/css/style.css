@@ -1253,6 +1253,12 @@ button.submit-capsule-btn:disabled,
 .left-main-stack > *:nth-child(4) { animation-delay: 0.22s; }
 .left-main-stack > *:nth-child(5) { animation-delay: 0.28s; }
 
+.tt-circle:hover {
+  border-color: rgba(168, 85, 247, 0.85);
+  box-shadow: 0 0 22px rgba(147, 51, 234, 0.55);
+  color: #e9d5ff;
+}
+
 @media (max-width: 640px) {
   .twoblocks-main-layout {
     padding: 20px 14px !important;
