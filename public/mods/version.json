@@ -1,34 +1,34 @@
 {
+    "neoforge_mc1.21.11":  {
+                               "sha256":  "149fc2ce486d12a3688278c1bbbed3f82c845f453a3eb7611c674a2546898453",
+                               "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-neoforge-1.0.0-mc1.21.11.jar"
+                           },
+    "neoforge_mc26.3":  {
+                            "sha256":  "fd3787d96b42de62011e858e9a5ba7b8c5ce83639accde9769b6bbc647148a29",
+                            "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-neoforge-1.0.0-mc26.3.jar"
+                        },
     "mc26.1":  {
-                   "sha256":  "54e34914c233e2cc7b9139c606e7381557fac486d2ca4df7cd4b6b7742b5d194",
+                   "sha256":  "daf63cb4c2c5596f8547e0ac362662ac1432585a929555654a0a2ba9feea72ed",
                    "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-1.0.0-mc26.1.jar"
                },
     "mc1.21.11":  {
-                      "sha256":  "1a78eb7f1d7564149b3ca00a0e26cc2f998ada0df60150ba03811b769553958e",
+                      "sha256":  "a8d1741ba5b0710f3bcd9ef0c6d8f0823eb9201216b86dc956a9f77e663030ab",
                       "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-1.0.0-mc1.21.11.jar"
                   },
-    "mc26.2":  {
-                   "sha256":  "e02a683a787663090694f170955fdb405199418c6b55c3e27541a31398c1c509",
-                   "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-1.0.0-mc26.2.jar"
-               },
-    "mc26.3":  {
-                   "sha256":  "d573098ae264329ba00fa2879f97733aa4d95828d58ce54f4a3c0153dd362aa6",
-                   "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-1.0.0-mc26.3.jar"
-               },
-    "neoforge_mc1.21.11":  {
-                               "sha256":  "b3a846bf54658aee46e18835f3c924726049b6a0fc88975d60cfa316d3cb74f6",
-                               "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-neoforge-1.0.0-mc1.21.11.jar"
-                           },
-    "neoforge_mc26.1":  {
-                            "sha256":  "9bbeadf4ae62582657a46e1a795fc909cd962df0e58577276de5bce4d40c2a15",
-                            "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-neoforge-1.0.0-mc26.1.jar"
-                        },
     "neoforge_mc26.2":  {
-                            "sha256":  "36738a6abc84408155ff70ac0dd6b9e1f7a8bf056c2046b585fe00372f2a7f4d",
+                            "sha256":  "8c48a3b94b47ad60472f1b967b155b2687b87fc2494fb213585e9bbe352f1b08",
                             "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-neoforge-1.0.0-mc26.2.jar"
                         },
-    "neoforge_mc26.3":  {
-                            "sha256":  "d67b55f93e0bbb0e99aaee240badc639ca92ef8e24f483cb6e8316002a209eeb",
-                            "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-neoforge-1.0.0-mc26.3.jar"
-                        }
+    "neoforge_mc26.1":  {
+                            "sha256":  "076ea6f1ac7797b8e0211d7ad2f1d5ca422e9f05b26490704e281e7a0896d00a",
+                            "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-neoforge-1.0.0-mc26.1.jar"
+                        },
+    "mc26.3":  {
+                   "sha256":  "dcf4fe4f2971ba141c51b710ecaf382c357b0976b0912de537766f529fd7293d",
+                   "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-1.0.0-mc26.3.jar"
+               },
+    "mc26.2":  {
+                   "sha256":  "009d97c0c88328f46d709bbe95d3ee58882a6aef16bb5984461cade810cb056b",
+                   "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-1.0.0-mc26.2.jar"
+               }
 }
