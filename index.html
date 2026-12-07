@@ -103,8 +103,13 @@
     <div style="width:100%;max-width:380px;background:rgba(22,20,34,0.96);border:1px solid rgba(192,132,252,0.35);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,0.65);color:#fff;font-family:inherit;position:relative;">
       <button type="button" id="closeVoiceModBtn" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#cbd5e1;font-size:16px;cursor:pointer;">✕</button>
       <div style="font-size:18px;font-weight:700;margin-bottom:6px;color:#e9d5ff;">Скачать TBVoiceChat</div>
-      <div style="font-size:13px;color:#94a3b8;margin-bottom:16px;">Выберите версию Minecraft (Fabric):</div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="font-size:13px;color:#94a3b8;margin-bottom:12px;">Выберите загрузчик и версию Minecraft:</div>
+      <div style="display:flex;gap:6px;margin-bottom:14px;">
+        <button type="button" class="loader-tab-btn" data-loader="fabric" style="flex:1;padding:8px 0;border-radius:10px;border:1px solid rgba(192,132,252,0.6);background:rgba(147,51,234,0.35);color:#fff;font-weight:700;font-size:13px;cursor:pointer;">Fabric</button>
+        <button type="button" class="loader-tab-btn" data-loader="forge" style="flex:1;padding:8px 0;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#cbd5e1;font-weight:600;font-size:13px;cursor:pointer;">Forge</button>
+        <button type="button" class="loader-tab-btn" data-loader="neoforge" style="flex:1;padding:8px 0;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#cbd5e1;font-weight:600;font-size:13px;cursor:pointer;">NeoForge</button>
+      </div>
+      <div id="loaderList_fabric" class="loader-list" style="display:flex;flex-direction:column;gap:10px;">
         <a href="./public/mods/tbvoicechat-1.0.0-mc1.21.11.jar" download="tbvoicechat-1.0.0-mc1.21.11.jar" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:rgba(147,51,234,0.18);border:1px solid rgba(192,132,252,0.35);color:#fff;text-decoration:none;font-weight:600;font-size:15px;">
           <span>Minecraft 1.21.11</span>
           <span style="font-size:13px;color:#c084fc;">Скачать</span>
@@ -122,6 +127,42 @@
           <span style="font-size:13px;color:#e9d5ff;">Скачать</span>
         </a>
       </div>
+      <div id="loaderList_forge" class="loader-list" style="display:none;flex-direction:column;gap:10px;">
+        <a href="./public/mods/tbvoicechat-forge-1.0.0-mc1.21.11.jar" download="tbvoicechat-forge-1.0.0-mc1.21.11.jar" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:rgba(147,51,234,0.18);border:1px solid rgba(192,132,252,0.35);color:#fff;text-decoration:none;font-weight:600;font-size:15px;">
+          <span>Minecraft 1.21.11</span>
+          <span style="font-size:13px;color:#c084fc;">Скачать</span>
+        </a>
+        <a href="./public/mods/tbvoicechat-forge-1.0.0-mc26.1.jar" download="tbvoicechat-forge-1.0.0-mc26.1.jar" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:rgba(147,51,234,0.18);border:1px solid rgba(192,132,252,0.35);color:#fff;text-decoration:none;font-weight:600;font-size:15px;">
+          <span>Minecraft 26.1 / 26.1.2</span>
+          <span style="font-size:13px;color:#c084fc;">Скачать</span>
+        </a>
+        <a href="./public/mods/tbvoicechat-forge-1.0.0-mc26.2.jar" download="tbvoicechat-forge-1.0.0-mc26.2.jar" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:rgba(147,51,234,0.18);border:1px solid rgba(192,132,252,0.35);color:#fff;text-decoration:none;font-weight:600;font-size:15px;">
+          <span>Minecraft 26.2</span>
+          <span style="font-size:13px;color:#c084fc;">Скачать</span>
+        </a>
+        <a href="./public/mods/tbvoicechat-forge-1.0.0-mc26.3.jar" download="tbvoicechat-forge-1.0.0-mc26.3.jar" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,rgba(147,51,234,0.35),rgba(99,102,241,0.35));border:1px solid rgba(192,132,252,0.55);color:#fff;text-decoration:none;font-weight:600;font-size:15px;">
+          <span>Minecraft 26.3</span>
+          <span style="font-size:13px;color:#e9d5ff;">Скачать</span>
+        </a>
+      </div>
+      <div id="loaderList_neoforge" class="loader-list" style="display:none;flex-direction:column;gap:10px;">
+        <a href="./public/mods/tbvoicechat-neoforge-1.0.0-mc1.21.11.jar" download="tbvoicechat-neoforge-1.0.0-mc1.21.11.jar" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:rgba(147,51,234,0.18);border:1px solid rgba(192,132,252,0.35);color:#fff;text-decoration:none;font-weight:600;font-size:15px;">
+          <span>Minecraft 1.21.11</span>
+          <span style="font-size:13px;color:#c084fc;">Скачать</span>
+        </a>
+        <a href="./public/mods/tbvoicechat-neoforge-1.0.0-mc26.1.jar" download="tbvoicechat-neoforge-1.0.0-mc26.1.jar" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:rgba(147,51,234,0.18);border:1px solid rgba(192,132,252,0.35);color:#fff;text-decoration:none;font-weight:600;font-size:15px;">
+          <span>Minecraft 26.1 / 26.1.2</span>
+          <span style="font-size:13px;color:#c084fc;">Скачать</span>
+        </a>
+        <a href="./public/mods/tbvoicechat-neoforge-1.0.0-mc26.2.jar" download="tbvoicechat-neoforge-1.0.0-mc26.2.jar" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:rgba(147,51,234,0.18);border:1px solid rgba(192,132,252,0.35);color:#fff;text-decoration:none;font-weight:600;font-size:15px;">
+          <span>Minecraft 26.2</span>
+          <span style="font-size:13px;color:#c084fc;">Скачать</span>
+        </a>
+        <a href="./public/mods/tbvoicechat-neoforge-1.0.0-mc26.3.jar" download="tbvoicechat-neoforge-1.0.0-mc26.3.jar" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,rgba(147,51,234,0.35),rgba(99,102,241,0.35));border:1px solid rgba(192,132,252,0.55);color:#fff;text-decoration:none;font-weight:600;font-size:15px;">
+          <span>Minecraft 26.3</span>
+          <span style="font-size:13px;color:#e9d5ff;">Скачать</span>
+        </a>
+      </div>
     </div>
   </div>
 
@@ -135,6 +176,21 @@
       if (closeBtn) closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
       modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.style.display = 'none'; });
+      document.querySelectorAll('.loader-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-loader');
+          document.querySelectorAll('.loader-tab-btn').forEach((b) => {
+            const active = b.getAttribute('data-loader') === target;
+            b.style.background = active ? 'rgba(147,51,234,0.35)' : 'rgba(255,255,255,0.06)';
+            b.style.borderColor = active ? 'rgba(192,132,252,0.6)' : 'rgba(255,255,255,0.14)';
+            b.style.color = active ? '#fff' : '#cbd5e1';
+            b.style.fontWeight = active ? '700' : '600';
+          });
+          document.querySelectorAll('.loader-list').forEach((list) => {
+            list.style.display = (list.id === 'loaderList_' + target) ? 'flex' : 'none';
+          });
+        });
+      });
     })();
   </script>
 

@@ -14,5 +14,13 @@
     "mc26.3":  {
                    "sha256":  "d573098ae264329ba00fa2879f97733aa4d95828d58ce54f4a3c0153dd362aa6",
                    "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-1.0.0-mc26.3.jar"
-               }
+               },
+    "neoforge_mc1.21.11":  {
+                               "sha256":  "d001b744c67cd2552759b2ffa63612afd1a83766ff4cb7263d9cdc5651c3e874",
+                               "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-neoforge-1.0.0-mc1.21.11.jar"
+                           },
+    "neoforge_mc26.1":  {
+                            "sha256":  "786cac9738c551fc1b29d2b3e0038ca08543bef6a070a0db9de7e37bd86dbcf2",
+                            "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-neoforge-1.0.0-mc26.1.jar"
+                        }
 }
