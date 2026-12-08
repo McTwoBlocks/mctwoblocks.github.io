@@ -1,18 +1,18 @@
 {
     "mc1.21.11":  {
-                      "sha256":  "6d5517fba7509099c26c31d50ba885bc046db0a769fbc7df26e7f8be626d83a4",
+                      "sha256":  "766263ed1802fb15e51bda030a0f104fad3362cccfbb77eedf77fd683f027264",
                       "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-1.0.0-mc1.21.11.jar"
                   },
     "mc26.2":  {
-                   "sha256":  "a7d56082380c36bf74a533df06485ac3a80d2c6680d5444022c56e31f4cecf80",
+                   "sha256":  "8936961606d642f3445e0d592fa50a83bbf54812b620b625f2486bc883df7e78",
                    "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-1.0.0-mc26.2.jar"
                },
     "mc26.3":  {
-                   "sha256":  "a95b5e82268203496ebe90adf46f3ffcba7064e036461ce316992cb76fe35132",
+                   "sha256":  "d5398403cb39e2a5b380d0d08533555234a5a36856f6d09379f06b1532d87118",
                    "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-1.0.0-mc26.3.jar"
                },
     "mc26.1":  {
-                   "sha256":  "4db47f03c71de94843db69a62bc310a13aba3d2616531d9bdacafcbdcfc03f36",
+                   "sha256":  "078b0cb5409d03c2a69fe807c295aca65a99211f0f38da1c98d35ba7943f1e61",
                    "url":  "https://mctwoblocks.github.io/public/mods/tbvoicechat-1.0.0-mc26.1.jar"
                }
 }
