@@ -412,7 +412,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ========================================================
   // LIVE MINECRAFT SERVER STATUS & PLAYERS MONITOR
   // ========================================================
-  const SERVER_IP = '45.93.200.11:25569';
+  const SERVER_IP = 'mctwoblocks.play.ski';
   const headerPill = document.getElementById('headerServerPill');
   const headerDot = document.getElementById('headerServerDot');
   const headerCount = document.getElementById('headerServerCount');
